@@ -17,9 +17,11 @@ class Product(BaseEntity):
         self._category = category
         self._supplier_id = supplier_id
         self._min_stock = min_stock
+        # These two use the property setters below (with validation)
         self.price = price
         self.quantity = quantity
-        
+
+    # ---------- Encapsulation: private data + properties ----------
     @property
     def name(self):
         return self._name
@@ -70,6 +72,7 @@ class Product(BaseEntity):
             raise InvalidInputError("Quantity cannot be negative.")
         self._quantity = value
 
+    # ---------- Instance methods ----------
     def add_stock(self, amount):
         if amount <= 0:
             raise InvalidInputError("Amount must be greater than 0.")
@@ -97,6 +100,7 @@ class Product(BaseEntity):
         else:
             return "OK"
 
+    # ---------- Methods required by BaseEntity ----------
     def to_row(self):
         return {
             "product_id": self._id,
@@ -114,13 +118,14 @@ class Product(BaseEntity):
                 " | $" + format(self._price, ".2f") + " | qty: " + str(self._quantity) +
                 " | supplier: " + self._supplier_id)
 
+    # ---------- Class method: create a Product from a CSV row ----------
     @classmethod
     def from_row(cls, row):
-        return cls(row["product_id"], row["name"], row["category"], # Class method: create a Product from a CSV row 
+        return cls(row["product_id"], row["name"], row["category"],
                    float(row["price"]), int(row["quantity"]),
                    row["supplier_id"], int(row["min_stock"]))
 
-
+    # ---------- Static method: does not need self or cls ----------
     @staticmethod
     def is_valid_price(price):
         return price >= 0
@@ -143,7 +148,7 @@ class PerishableProduct(Product):
         today = datetime.now().strftime("%Y-%m-%d")
         return self._expiry_date < today
 
-  
+    # ---------- Polymorphism: method overriding ----------
     def get_status(self):
         if self.is_expired():
             return "EXPIRED"

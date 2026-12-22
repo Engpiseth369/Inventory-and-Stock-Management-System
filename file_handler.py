@@ -1,3 +1,4 @@
+"""Reads and writes CSV files."""
 import csv
 import os
 
@@ -12,6 +13,7 @@ class FileHandler:
         return os.path.join(self._folder, filename)
 
     def read_csv(self, filename):
+        """Return a list of dictionaries (one per row). Empty list if no file."""
         rows = []
         file = None
         try:
@@ -26,8 +28,9 @@ class FileHandler:
                 file.close()
         return rows
 
-    def write_csv(self, filename, fields, rows): 
-        file = None # Write a list of dictionaries into a CSV file.
+    def write_csv(self, filename, fields, rows):
+        """Write a list of dictionaries into a CSV file."""
+        file = None
         try:
             file = open(self._path(filename), "w", newline="", encoding="utf-8")
             writer = csv.DictWriter(file, fieldnames=fields)

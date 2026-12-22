@@ -1,7 +1,10 @@
+"""Console menu for the Inventory and Stock Management System.
+Run with:  python main.py"""
 from exceptions import InventoryError
 from inventory import Inventory
 
 
+# ---------- small input helpers ----------
 def read_int(message):
     while True:
         try:
@@ -50,16 +53,14 @@ def add_product(inv):
     supplier_id = input("Supplier ID: ")
     min_stock = read_int("Low-stock level (e.g. 5): ")
     expiry = input("Expiry date YYYY-MM-DD (Enter if none): ")
-    product = inv.add_product(
-        name, category, price, quantity, supplier_id, min_stock, expiry
-    )
+    product = inv.add_product(name, category, price, quantity, supplier_id, min_stock, expiry)
     print("Added: " + product.get_info())
 
 
 def update_product(inv):
     print("\n--- Update Product (press Enter to keep old value) ---")
     product_id = input("Product ID: ")
-    inv.find_product(product_id)  # check it exists first
+    inv.find_product(product_id)                 # check it exists first
     name = input("New name: ")
     category = input("New category: ")
     price_text = input("New price: ")
@@ -144,27 +145,13 @@ def supplier_menu(inv):
 def stock_report(inv):
     rows = inv.generate_stock_report()
     print("\n--- Stock Report ---")
-    print(
-        "  "
-        + "ID".ljust(6)
-        + "Name".ljust(22)
-        + "Qty".rjust(5)
-        + "Price".rjust(10)
-        + "Value".rjust(12)
-        + "  Status"
-    )
+    print("  " + "ID".ljust(6) + "Name".ljust(22) + "Qty".rjust(5) +
+          "Price".rjust(10) + "Value".rjust(12) + "  Status")
     total = 0
     for row in rows:
-        print(
-            "  "
-            + row["product_id"].ljust(6)
-            + row["name"][:20].ljust(22)
-            + str(row["quantity"]).rjust(5)
-            + format(row["price"], ".2f").rjust(10)
-            + format(row["stock_value"], ".2f").rjust(12)
-            + "  "
-            + row["status"]
-        )
+        print("  " + row["product_id"].ljust(6) + row["name"][:20].ljust(22) +
+              str(row["quantity"]).rjust(5) + format(row["price"], ".2f").rjust(10) +
+              format(row["stock_value"], ".2f").rjust(12) + "  " + row["status"])
         total = total + row["stock_value"]
     print("  Total stock value: $" + format(total, ".2f"))
     print("  (saved to data/stock_report.csv)")
@@ -222,9 +209,9 @@ def main():
                     history(inv)
                 case _:
                     print("Invalid choice.")
-        except InventoryError as error:  # our own errors
+        except InventoryError as error:        # our own errors
             print("Error: " + str(error))
-        except ValueError:  # e.g. bad number typed
+        except ValueError:                     # e.g. bad number typed
             print("Error: please enter a valid number.")
         finally:
             pause()

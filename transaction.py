@@ -1,4 +1,6 @@
+"""Transaction (abstract parent), Purchase and Sale (children)."""
 from abc import abstractmethod
+
 from base import BaseEntity
 
 
