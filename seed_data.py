@@ -1,4 +1,3 @@
-"""Fills the CSV files with sample data. Run once:  python seed_data.py"""
 from inventory import Inventory
 
 inv = Inventory("data")

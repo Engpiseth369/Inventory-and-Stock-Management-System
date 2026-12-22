@@ -1,7 +1,3 @@
-"""Inventory: the main class that manages everything.
-
-Composition: an Inventory HAS products, suppliers, purchases and sales,
-and it also HAS a FileHandler."""
 from datetime import datetime
 
 from exceptions import NotFoundError, InvalidInputError
@@ -20,7 +16,6 @@ class Inventory:
         self._sales = []
         self.load_all()
 
-    # ---------------- helpers ----------------
     def _next_id(self, prefix, items):
         biggest = 0
         for item in items:
@@ -33,7 +28,6 @@ class Inventory:
     def now():
         return datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    # ---------------- load / save (CSV) ----------------
     def load_all(self):
         for row in self._file_handler.read_csv("suppliers.csv"):
             self._suppliers.append(Supplier.from_row(row))
@@ -54,7 +48,6 @@ class Inventory:
         fh.write_csv("purchases.csv", Purchase.FIELDS, [p.to_row() for p in self._purchases])
         fh.write_csv("sales.csv", Sale.FIELDS, [s.to_row() for s in self._sales])
 
-    # ---------------- suppliers ----------------
     def add_supplier(self, name, phone, email, address):
         if name.strip() == "":
             raise InvalidInputError("Supplier name cannot be empty.")
@@ -94,10 +87,9 @@ class Inventory:
     def get_suppliers(self):
         return self._suppliers
 
-    # ---------------- products ----------------
     def add_product(self, name, category, price, quantity, supplier_id,
                     min_stock=5, expiry_date=""):
-        supplier = self.find_supplier(supplier_id)      # supplier must exist
+        supplier = self.find_supplier(supplier_id)
         product_id = self._next_id("P", self._products)
         if expiry_date == "":
             product = Product(product_id, name.strip(), category.strip(), price,
@@ -116,7 +108,6 @@ class Inventory:
         raise NotFoundError("Product " + product_id + " not found.")
 
     def update_product(self, product_id, name, category, price, supplier_id):
-        """Empty text / None means 'keep the old value'."""
         product = self.find_product(product_id)
         if name != "":
             product.name = name
@@ -143,10 +134,9 @@ class Inventory:
                 found.append(product)
         return found
 
-    # ---------------- purchases and sales ----------------
     def record_purchase(self, product_id, quantity, unit_price):
         product = self.find_product(product_id)
-        product.add_stock(quantity)                      # stock goes UP
+        product.add_stock(quantity)
         purchase = Purchase(self._next_id("PU", self._purchases), product.id,
                             quantity, unit_price, self.now(), product.supplier_id)
         self._purchases.append(purchase)
@@ -155,7 +145,7 @@ class Inventory:
 
     def record_sale(self, product_id, quantity, customer):
         product = self.find_product(product_id)
-        product.remove_stock(quantity)                   # stock goes DOWN (may raise error)
+        product.remove_stock(quantity)
         if customer.strip() == "":
             customer = "Walk-in"
         sale = Sale(self._next_id("SA", self._sales), product.id,
@@ -170,7 +160,6 @@ class Inventory:
     def get_sales(self):
         return self._sales
 
-    # ---------------- reports ----------------
     def low_stock_products(self):
         result = []
         for product in self._products:
@@ -179,7 +168,6 @@ class Inventory:
         return result
 
     def generate_stock_report(self):
-        """Returns the report rows and also saves them to data/stock_report.csv"""
         rows = []
         for product in self._products:
             rows.append({

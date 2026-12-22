@@ -1,10 +1,7 @@
-"""Console menu for the Inventory and Stock Management System.
-Run with:  python main.py"""
 from exceptions import InventoryError
 from inventory import Inventory
 
 
-# ---------- small input helpers ----------
 def read_int(message):
     while True:
         try:
@@ -25,7 +22,6 @@ def pause():
     input("\nPress Enter to continue...")
 
 
-# ---------- printing ----------
 def show_products(products):
     if len(products) == 0:
         print("  (no products)")
@@ -42,7 +38,6 @@ def show_suppliers(suppliers):
         print("  " + supplier.get_info())
 
 
-# ---------- menu actions ----------
 def add_product(inv):
     print("\n--- Add Product ---")
     show_suppliers(inv.get_suppliers())
@@ -60,7 +55,7 @@ def add_product(inv):
 def update_product(inv):
     print("\n--- Update Product (press Enter to keep old value) ---")
     product_id = input("Product ID: ")
-    inv.find_product(product_id)                 # check it exists first
+    inv.find_product(product_id)
     name = input("New name: ")
     category = input("New category: ")
     price_text = input("New price: ")
@@ -209,9 +204,9 @@ def main():
                     history(inv)
                 case _:
                     print("Invalid choice.")
-        except InventoryError as error:        # our own errors
+        except InventoryError as error:
             print("Error: " + str(error))
-        except ValueError:                     # e.g. bad number typed
+        except ValueError:
             print("Error: please enter a valid number.")
         finally:
             pause()

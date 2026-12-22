@@ -1,4 +1,3 @@
-"""Transaction (abstract parent), Purchase and Sale (children)."""
 from abc import abstractmethod
 
 from base import BaseEntity
@@ -14,7 +13,7 @@ class Transaction(BaseEntity):
         self._quantity = quantity
         self._unit_price = unit_price
         self._date = date
-        self._party = party        # supplier ID (purchase) or customer name (sale)
+        self._party = party
 
     @property
     def product_id(self):
@@ -41,7 +40,6 @@ class Transaction(BaseEntity):
 
     @abstractmethod
     def get_type(self):
-        """Each child class must say if it is a Purchase or a Sale."""
         pass
 
     def to_row(self):
@@ -52,7 +50,7 @@ class Transaction(BaseEntity):
 
     @classmethod
     def from_row(cls, row):
-        # cls is Purchase or Sale, so this works for both children
+
         return cls(row["transaction_id"], row["product_id"], int(row["quantity"]),
                    float(row["unit_price"]), row["date"], row["party"])
 
@@ -61,7 +59,6 @@ class Purchase(Transaction):
     def get_type(self):
         return "Purchase"
 
-    # Polymorphism: same method name, different text
     def get_info(self):
         return (self._id + " | PURCHASE | " + self._product_id + " x" + str(self._quantity) +
                 " @ $" + format(self._unit_price, ".2f") + " = $" +

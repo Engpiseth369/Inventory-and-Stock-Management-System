@@ -1,4 +1,3 @@
-"""Product and PerishableProduct classes."""
 from datetime import datetime
 
 from base import BaseEntity
@@ -6,7 +5,7 @@ from exceptions import InvalidInputError, InsufficientStockError
 
 
 class Product(BaseEntity):
-    # Class attribute: same for all products, also used as CSV header
+
     FIELDS = ["product_id", "name", "category", "price", "quantity",
               "min_stock", "supplier_id", "expiry_date"]
 
@@ -17,11 +16,10 @@ class Product(BaseEntity):
         self._category = category
         self._supplier_id = supplier_id
         self._min_stock = min_stock
-        # These two use the property setters below (with validation)
+
         self.price = price
         self.quantity = quantity
 
-    # ---------- Encapsulation: private data + properties ----------
     @property
     def name(self):
         return self._name
@@ -72,7 +70,6 @@ class Product(BaseEntity):
             raise InvalidInputError("Quantity cannot be negative.")
         self._quantity = value
 
-    # ---------- Instance methods ----------
     def add_stock(self, amount):
         if amount <= 0:
             raise InvalidInputError("Amount must be greater than 0.")
@@ -100,7 +97,6 @@ class Product(BaseEntity):
         else:
             return "OK"
 
-    # ---------- Methods required by BaseEntity ----------
     def to_row(self):
         return {
             "product_id": self._id,
@@ -118,27 +114,24 @@ class Product(BaseEntity):
                 " | $" + format(self._price, ".2f") + " | qty: " + str(self._quantity) +
                 " | supplier: " + self._supplier_id)
 
-    # ---------- Class method: create a Product from a CSV row ----------
     @classmethod
     def from_row(cls, row):
         return cls(row["product_id"], row["name"], row["category"],
                    float(row["price"]), int(row["quantity"]),
                    row["supplier_id"], int(row["min_stock"]))
 
-    # ---------- Static method: does not need self or cls ----------
     @staticmethod
     def is_valid_price(price):
         return price >= 0
 
 
 class PerishableProduct(Product):
-    """Child class: a product that has an expiry date (milk, medicine...)."""
 
     def __init__(self, product_id, name, category, price, quantity,
                  supplier_id, expiry_date, min_stock=5):
         super().__init__(product_id, name, category, price, quantity,
                          supplier_id, min_stock)
-        self._expiry_date = expiry_date          # format YYYY-MM-DD
+        self._expiry_date = expiry_date
 
     @property
     def expiry_date(self):
@@ -148,7 +141,6 @@ class PerishableProduct(Product):
         today = datetime.now().strftime("%Y-%m-%d")
         return self._expiry_date < today
 
-    # ---------- Polymorphism: method overriding ----------
     def get_status(self):
         if self.is_expired():
             return "EXPIRED"

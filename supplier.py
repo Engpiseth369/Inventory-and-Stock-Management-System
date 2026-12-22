@@ -1,4 +1,3 @@
-"""Supplier class."""
 from base import BaseEntity
 from exceptions import InvalidInputError
 
