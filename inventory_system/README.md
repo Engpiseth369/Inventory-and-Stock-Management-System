@@ -1,5 +1,16 @@
 # Inventory and Stock Management System (Python OOP)
 
+
+------------------------------------------------
+Our Group Memeber Including comming out below: |
+                                               |
+1.CHIM Sreynith             ID: e20240524      |           
+2.CHUM Sopheak              ID: e20241036      | 
+3.CHAMROEUN Panhavath       ID: e20240652      | 
+4.ENG Piseth                ID: e20240972      |
+                                               |
+------------------------------------------------
+
 Console application to manage products, stock quantities, suppliers, purchases and sales.
 All data is stored in CSV files inside the `data/` folder.
 
